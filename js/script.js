@@ -73,10 +73,13 @@ function productCardHTML(product, opts) {
   var linkHref = opts.linkToMerchandise ? ' href="merchandise.html#' + product.id + '"' : '';
   var idAttr = opts.assignId ? ' id="' + product.id + '"' : '';
   var image = product.image || 'images/placeholder.svg';
+  var inStock = product.inStock !== false;
+  var cardClass = 'tag-card' + (inStock ? '' : ' sold-out');
 
   return (
-    '<a' + idAttr + linkHref + ' class="tag-card" data-category="' + escapeHTML(product.category) + '" style="text-decoration:none; scroll-margin-top:90px;">' +
+    '<a' + idAttr + linkHref + ' class="' + cardClass + '" data-category="' + escapeHTML(product.category) + '" style="text-decoration:none; scroll-margin-top:90px;">' +
       '<span class="price-sticker">' + escapeHTML(product.price) + '</span>' +
+      (inStock ? '' : '<span class="sold-out-badge">Sold Out</span>') +
       '<div class="punch-hole"></div>' +
       '<div class="brand-mark">' + harpIconSVG() + ' Die Harfe</div>' +
       '<div class="product-name">' + escapeHTML(product.name) + '</div>' +
