@@ -27,7 +27,7 @@
     "image": "images/dh-flower-clip.jpg",
     "desc": "A clip topped with clear crystal flowers, green accent beads, and 'D' and 'H' initial beads.",
     "featured": true,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "wooden-flower-clip",
@@ -67,7 +67,7 @@
     "image": "images/blue-daisy-clip.jpg",
     "desc": "A clip topped with four enamel daisies in shades of blue.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "crystal-clover-clip",
@@ -77,7 +77,7 @@
     "image": "images/crystal-clover-clip.jpg",
     "desc": "A clip with a clear crystal flower and a stem made of green faceted beads.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "star-wand-clip",
@@ -107,7 +107,7 @@
     "image": "images/blue-yellow-daisy-clip.jpg",
     "desc": "A clip topped with a row of blue and yellow enamel daisies.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "mint-gold-trim-clip",
@@ -137,7 +137,7 @@
     "image": "images/lego-plate-clip.jpg",
     "desc": "A pair of Die Harfe x LEGO clips made from green LEGO plates topped with pink flower studs.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "prism-flower-clip",
@@ -177,7 +177,7 @@
     "image": "images/ribbon-bow-clip.jpg",
     "desc": "A woven clip topped with a hand-tied pink ribbon bow.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "dot-ricrac-clip",
