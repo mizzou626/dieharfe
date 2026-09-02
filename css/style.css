@@ -363,6 +363,30 @@ section { padding: 48px 0; }
   min-width: 46px;
 }
 
+.tag-card.sold-out {
+  opacity: 0.6;
+}
+
+.tag-card.sold-out .art-wrap img {
+  filter: grayscale(1);
+}
+
+.tag-card .sold-out-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  transform: rotate(-8deg);
+  box-shadow: var(--shadow-soft);
+  z-index: 2;
+}
+
 .tag-card .brand-mark {
   display: flex;
   align-items: center;
