@@ -6,7 +6,8 @@
     "category": "clips",
     "image": "images/lego-clip.jpg",
     "desc": "A Die Harfe x LEGO collab clip made from an official blue LEGO brick topped with two round studs.",
-    "featured": true
+    "featured": true,
+    "inStock": true
   },
   {
     "id": "rainbow-clip",
@@ -15,7 +16,8 @@
     "category": "clips",
     "image": "images/rainbow-woven-clip.jpg",
     "desc": "A clip wrapped in rainbow woven cord with a sparkly pink gem accent.",
-    "featured": true
+    "featured": true,
+    "inStock": true
   },
   {
     "id": "flower-clip",
@@ -24,7 +26,8 @@
     "category": "clips",
     "image": "images/dh-flower-clip.jpg",
     "desc": "A clip topped with clear crystal flowers, green accent beads, and 'D' and 'H' initial beads.",
-    "featured": true
+    "featured": true,
+    "inStock": true
   },
   {
     "id": "wooden-flower-clip",
@@ -33,7 +36,8 @@
     "category": "clips",
     "image": "images/wooden-flower-clip.jpg",
     "desc": "A pair of clips topped with orange and yellow wood beads, each finished with a matching enamel flower.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "tan-disc-flower-clip",
@@ -42,7 +46,8 @@
     "category": "clips",
     "image": "images/tan-disc-flower-clip.jpg",
     "desc": "A clip wrapped in tan disc beads and finished with an orange enamel flower.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "gem-dangle-clip",
@@ -51,7 +56,8 @@
     "category": "clips",
     "image": "images/gem-dangle-clip.jpg",
     "desc": "A clip lined with sparkling gems and a purple enamel flower, finished with a beaded dangle.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "blue-daisy-clip",
@@ -60,7 +66,8 @@
     "category": "clips",
     "image": "images/blue-daisy-clip.jpg",
     "desc": "A clip topped with four enamel daisies in shades of blue.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "crystal-clover-clip",
@@ -69,7 +76,8 @@
     "category": "clips",
     "image": "images/crystal-clover-clip.jpg",
     "desc": "A clip with a clear crystal flower and a stem made of green faceted beads.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "star-wand-clip",
@@ -78,7 +86,8 @@
     "category": "clips",
     "image": "images/star-wand-clip.jpg",
     "desc": "A clip finished with purple wood beads and a sparkling star charm.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "crochet-lace-clip",
@@ -87,7 +96,8 @@
     "category": "clips",
     "image": "images/crochet-lace-clip.jpg",
     "desc": "A pair of clips wrapped in light blue crochet lace with a metallic gold trim.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "blue-yellow-daisy-clip",
@@ -96,7 +106,8 @@
     "category": "clips",
     "image": "images/blue-yellow-daisy-clip.jpg",
     "desc": "A clip topped with a row of blue and yellow enamel daisies.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "mint-gold-trim-clip",
@@ -105,7 +116,8 @@
     "category": "clips",
     "image": "images/mint-gold-trim-clip.jpg",
     "desc": "A pair of clips wrapped in mint green woven thread.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "crab-charm-clip",
@@ -114,7 +126,8 @@
     "category": "clips",
     "image": "images/crab-charm-clip.jpg",
     "desc": "A clip with pink wood beads and a smiling crab charm.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "lego-plate-clip",
@@ -123,7 +136,8 @@
     "category": "clips",
     "image": "images/lego-plate-clip.jpg",
     "desc": "A pair of Die Harfe x LEGO clips made from green LEGO plates topped with pink flower studs.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "prism-flower-clip",
@@ -132,7 +146,8 @@
     "category": "clips",
     "image": "images/prism-flower-clip.jpg",
     "desc": "A clip with orange, yellow, and green faceted beads and a blue enamel flower charm.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "pink-glitter-clip",
@@ -141,7 +156,8 @@
     "category": "clips",
     "image": "images/pink-glitter-clip.jpg",
     "desc": "A pair of clips wrapped in sparkly iridescent pink glitter ribbon.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "cherry-bead-clip",
@@ -150,7 +166,8 @@
     "category": "clips",
     "image": "images/cherry-bead-clip.jpg",
     "desc": "A clip with iridescent metallic beads, a neon cherry charm, and a braided cord tassel.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "ribbon-bow-clip",
@@ -159,7 +176,8 @@
     "category": "clips",
     "image": "images/ribbon-bow-clip.jpg",
     "desc": "A woven clip topped with a hand-tied pink ribbon bow.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   },
   {
     "id": "dot-ricrac-clip",
@@ -168,6 +186,7 @@
     "category": "clips",
     "image": "images/dot-ricrac-clip.jpg",
     "desc": "A wavy ric-rac clip in a cheerful pink, blue, and yellow polka dot print.",
-    "featured": false
+    "featured": false,
+    "inStock": true
   }
 ]
