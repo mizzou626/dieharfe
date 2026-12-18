@@ -3,6 +3,7 @@
 import { h, icon, harpMark } from './dom.js';
 import { priceToInput, validateForm } from './model.js';
 import { siteUrl } from './config.js';
+import { clamp, cropWindow, ZOOM_MIN, ZOOM_MAX } from './image.js';
 
 // ---------------------------------------------------------------- images
 
@@ -125,7 +126,7 @@ function showError(input, errorEl, message) {
 
 // ---------------------------------------------------------------- product sheet (add / edit)
 
-export function openProductSheet({ product, categories, limits, imageSrc, rawBase, compress, onSave, onDelete, onClosed }) {
+export function openProductSheet({ product, categories, limits, imageSrc, rawBase, preparePhoto, onSave, onDelete, onClosed }) {
   const isEdit = !!product;
   const initial = {
     name: product?.name ?? '',
@@ -143,24 +144,90 @@ export function openProductSheet({ product, categories, limits, imageSrc, rawBas
   const takePhoto = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'visually-hidden', tabIndex: -1 });
   const pickPhoto = h('input', { type: 'file', accept: 'image/*', class: 'visually-hidden', tabIndex: -1 });
   let photoStatus = '';
+  let editor = null; // the photo she just picked, so she can move and resize it
+  let crop = { zoom: 1, x: 0.5, y: 0.5 };
+  let rendering = Promise.resolve(); // the saved copy follows the picture; Save waits for it
+
+  // Re-make the shrunk JPEG from the current zoom and position.
+  function renderPhoto() {
+    const mine = editor;
+    const snapshot = { ...crop };
+    rendering = mine.render(snapshot).then(
+      (result) => {
+        if (editor !== mine) return;
+        photo = result;
+        photoStatus = `Photo ready (${Math.max(1, Math.round(result.bytes / 1024))} KB)`;
+        const status = photoBox.querySelector('.photo-status');
+        if (status) status.textContent = photoStatus;
+      },
+      (err) => showError(photoBox, photoError, err.message),
+    );
+    return rendering;
+  }
+
+  function photoEditor() {
+    const canvas = h('canvas', { class: 'photo-canvas', width: 600, height: 400, role: 'img', 'aria-label': 'Photo of the item. Drag to move it.' });
+    const paint = () => editor.paint(canvas, crop);
+    const zoom = h('input', { type: 'range', class: 'zoom', min: ZOOM_MIN, max: ZOOM_MAX, step: 0.01, value: crop.zoom, 'aria-label': 'Make the photo bigger or smaller' });
+    zoom.addEventListener('input', () => { crop.zoom = Number(zoom.value); paint(); });
+    zoom.addEventListener('change', renderPhoto);
+
+    let drag = null;
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      drag = { px: e.clientX, py: e.clientY, x: crop.x, y: crop.y };
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      // One screen pixel moves the photo by the same distance on the picture.
+      const { sw, sh } = cropWindow(editor.srcW, editor.srcH, crop);
+      const rect = canvas.getBoundingClientRect();
+      crop.x = clamp(drag.x - ((e.clientX - drag.px) * sw) / rect.width / editor.srcW, 0, 1);
+      crop.y = clamp(drag.y - ((e.clientY - drag.py) * sh) / rect.height / editor.srcH, 0, 1);
+      paint();
+    });
+    const endDrag = () => { if (drag) { drag = null; renderPhoto(); } };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    const nudge = (delta) => { crop.zoom = clamp(crop.zoom + delta, ZOOM_MIN, ZOOM_MAX); zoom.value = crop.zoom; paint(); renderPhoto(); };
+    const reset = () => { crop = { zoom: 1, x: 0.5, y: 0.5 }; zoom.value = 1; paint(); renderPhoto(); };
+    paint();
+    return h(
+      'div',
+      { class: 'photo-editor' },
+      h('div', { class: 'photo-frame photo-frame-edit' }, canvas),
+      h(
+        'div',
+        { class: 'zoom-row' },
+        h('button', { class: 'btn btn-outline zoom-btn', type: 'button', 'aria-label': 'Smaller', onclick: () => nudge(-0.1) }, '−'),
+        zoom,
+        h('button', { class: 'btn btn-outline zoom-btn', type: 'button', 'aria-label': 'Bigger', onclick: () => nudge(0.1) }, '+'),
+        h('button', { class: 'btn btn-outline zoom-reset', type: 'button', onclick: reset }, 'Reset'),
+      ),
+    );
+  }
 
   function drawPhoto() {
     const src = photo?.previewUrl ?? (product ? imageSrc(product) : null);
-    const img = src && h('img', { class: 'photo-img', alt: 'Photo of the item', src });
+    const img = !editor && src && h('img', { class: 'photo-img', alt: 'Photo of the item', src });
     if (img && !photo) wireImageFallback(img, product.image, rawBase);
-    photoBox.replaceChildren(
-      src
-        ? h('div', { class: 'photo-frame' }, img)
-        : h('div', { class: 'photo-empty' }, icon('camera', 'photo-empty-icon'), h('span', { text: 'Add a photo' })),
+    photoBox.replaceChildren(...[
+      editor
+        ? photoEditor()
+        : src
+          ? h('div', { class: 'photo-frame' }, img)
+          : h('div', { class: 'photo-empty' }, icon('camera', 'photo-empty-icon'), h('span', { text: 'Add a photo' })),
       photoStatus && h('p', { class: 'hint photo-status', text: photoStatus }),
-      src && h('p', { class: 'hint', text: 'This is how it will look on the website. Keep the item in the middle.' }),
+      editor && h('p', { class: 'hint', text: 'Drag the photo to move it. Slide to make it bigger or smaller. This is how it will look on the website.' }),
+      !editor && src && h('p', { class: 'hint', text: 'This is how it looks on the website. Retake or choose a photo to change it.' }),
       h(
         'div',
         { class: 'photo-buttons' },
         h('button', { class: 'btn btn-outline', type: 'button', onclick: () => takePhoto.click() }, icon('camera'), src ? 'Retake' : 'Take a photo'),
         h('button', { class: 'btn btn-outline', type: 'button', onclick: () => pickPhoto.click() }, icon('image'), 'Choose a photo'),
       ),
-    );
+    ].filter(Boolean)); // replaceChildren would print "false"/"null" as text
   }
 
   async function onFile(e) {
@@ -171,9 +238,14 @@ export function openProductSheet({ product, categories, limits, imageSrc, rawBas
     photoStatus = 'Getting your photo ready…';
     drawPhoto();
     try {
-      photo = await compress(file);
-      photoStatus = `Photo ready (${Math.max(1, Math.round(photo.bytes / 1024))} KB)`;
+      editor = await preparePhoto(file);
+      crop = { zoom: 1, x: 0.5, y: 0.5 };
+      photo = null;
+      drawPhoto();
+      await renderPhoto();
+      return;
     } catch (err) {
+      editor = null;
       photoStatus = '';
       showError(photoBox, photoError, err.message);
     }
@@ -231,6 +303,7 @@ export function openProductSheet({ product, categories, limits, imageSrc, rawBas
     e.preventDefault();
     if (busy) return;
     formError.hidden = true;
+    await rendering; // pick up the last move or zoom
     const values = readValues();
     const errors = validateForm(values, { requirePhoto: !isEdit, limits });
     showError(name, nameError, errors.name);

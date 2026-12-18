@@ -1,7 +1,7 @@
 // Keeps the app opening (and showing the last list) with no signal.
 // Only the app's own files are cached. GitHub API calls and product photos always use the network.
 
-const CACHE = 'harfe-manager-v1';
+const CACHE = 'harfe-manager-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/config.js', 'js/dom.js', 'js/github.js', 'js/image.js', 'js/model.js', 'js/publish.js', 'js/store.js', 'js/views.js',

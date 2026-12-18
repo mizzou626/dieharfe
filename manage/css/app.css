@@ -223,7 +223,13 @@ input[type='text']:focus, input[type='password']:focus, textarea:focus { border-
 .chip input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 2px; }
 
 .photo-box { display: flex; flex-direction: column; gap: 8px; }
-.photo-frame, .photo-empty { aspect-ratio: 2 / 1; border-radius: var(--radius); overflow: hidden; }
+.photo-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.photo-frame-edit { outline: 2px solid var(--kraft-dark); outline-offset: -2px; }
+.zoom-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.zoom { flex: 1; min-width: 0; height: 44px; accent-color: var(--teal-ink); }
+.zoom-btn { flex: none; width: 48px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.zoom-reset { flex: none; padding: 0 12px; }
+.photo-frame, .photo-empty { aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; }
 .photo-frame { background: var(--kraft-light); box-shadow: var(--shadow-soft); }
 .photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo-empty { display: grid; place-content: center; justify-items: center; gap: 6px; border: 2px dashed var(--kraft-dark); background: var(--paper); color: var(--ink-soft); font-weight: 700; }

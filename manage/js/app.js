@@ -4,7 +4,7 @@ import { CONFIG, siteUrl } from './config.js';
 import { createClient, friendlyMessage } from './github.js';
 import { createStore } from './store.js';
 import { slugify, uniqueId, fieldsFromForm, ModelError } from './model.js';
-import { compressPhoto, PhotoError } from './image.js';
+import { preparePhoto, PhotoError } from './image.js';
 import { createToaster, createListScreen, createSetupScreen, openProductSheet, openMenu, confirmDialog } from './views.js';
 
 const TOKEN_KEY = 'harfe.token';
@@ -131,7 +131,7 @@ function openEditor(id) {
     limits: CONFIG.limits,
     imageSrc,
     rawBase: CONFIG.rawBase,
-    compress: (file) => compressPhoto(file, CONFIG.photo),
+    preparePhoto: (file) => preparePhoto(file, CONFIG.photo),
 
     async onSave(values, photo, onProgress) {
       const fields = fieldsFromForm(values);
