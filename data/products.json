@@ -188,5 +188,15 @@
     "desc": "A wavy ric-rac clip in a cheerful pink, blue, and yellow polka dot print.",
     "featured": false,
     "inStock": true
+  },
+  {
+    "id": "green-pearl-clip",
+    "name": "Green Pearl Clip",
+    "price": "$1.00",
+    "category": "clips",
+    "image": "images/green-pearl-clip.jpg",
+    "desc": "Green pearl clip",
+    "featured": false,
+    "inStock": true
   }
 ]
