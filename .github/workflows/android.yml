@@ -1,0 +1,108 @@
+name: Build Android app
+
+# Builds the Die Harfe Manager APK (android/) with the web app it bundles (manage/).
+#   - every push to main that touches the app, or a manual run: tests + APK as a downloadable artifact
+#   - pushing a tag like v1.0.0: also publishes the signed APK as a GitHub Release
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'manage/**', '.github/workflows/android.yml']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      signed: ${{ steps.mode.outputs.signed }}
+    env:
+      # Optional signing secrets. Without them a debug-signed APK is built instead.
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Test the web app
+        working-directory: manage
+        run: npm test
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install Android SDK pieces
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Choose signing mode
+        id: mode
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            mkdir -p android/signing
+            echo "$KEYSTORE_B64" | base64 -d > android/signing/dieharfe-release.jks
+            {
+              echo "file=dieharfe-release.jks"
+              echo "storePassword=$KEYSTORE_PASSWORD"
+              echo "keyAlias=dieharfe"
+              echo "keyPassword=$KEYSTORE_PASSWORD"
+            } > android/signing/keystore.properties
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No signing secrets found, building a debug-signed APK. See android/README.md."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build APK
+        working-directory: android
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+          TASK: ${{ steps.mode.outputs.signed == 'true' && 'assembleRelease' || 'assembleDebug' }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon "$TASK" -PversionCode="$RUN_NUMBER" -PversionName="1.0.$RUN_NUMBER"
+
+      - name: Check the APK
+        run: |
+          APK=$(find android/app/build/outputs/apk -name '*.apk' | head -n 1)
+          echo "APK=$APK" >> "$GITHUB_ENV"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs "$APK"
+          ls -l "$APK"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: die-harfe-manager-apk
+          path: ${{ env.APK }}
+          retention-days: 30
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build.outputs.signed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: die-harfe-manager-apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv ./*.apk die-harfe-manager.apk
+          gh release create "$GITHUB_REF_NAME" die-harfe-manager.apk \
+            --repo "$GITHUB_REPOSITORY" --title "Die Harfe Manager $GITHUB_REF_NAME" --generate-notes
