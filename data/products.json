@@ -177,7 +177,7 @@
     "image": "images/ribbon-bow-clip.jpg",
     "desc": "A woven clip topped with a hand-tied pink ribbon bow.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "dot-ricrac-clip",
