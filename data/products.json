@@ -218,5 +218,15 @@
     "desc": "A clip featuring a woven macrame design with top and bottom fringe.",
     "featured": false,
     "inStock": true
+  },
+  {
+    "id": "looped-braid-clip",
+    "name": "Looped Braid Clip",
+    "price": "$2.00",
+    "category": "clips",
+    "image": "images/looped-braid-clip.jpg",
+    "desc": "Looped braid hair clip with a yellow star gem.",
+    "featured": false,
+    "inStock": true
   }
 ]
