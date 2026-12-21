@@ -20,16 +20,6 @@
     "inStock": true
   },
   {
-    "id": "flower-clip",
-    "name": "DH Flower Clip",
-    "price": "$1.00",
-    "category": "clips",
-    "image": "images/dh-flower-clip.jpg",
-    "desc": "A clip topped with clear crystal flowers, green accent beads, and 'D' and 'H' initial beads.",
-    "featured": true,
-    "inStock": false
-  },
-  {
     "id": "wooden-flower-clip",
     "name": "Wooden Flower Clip",
     "price": "$2.00",
