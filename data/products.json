@@ -147,7 +147,7 @@
     "image": "images/prism-flower-clip.jpg",
     "desc": "A clip with orange, yellow, and green faceted beads and a blue enamel flower charm.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "pink-glitter-clip",
