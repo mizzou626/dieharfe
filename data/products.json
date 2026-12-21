@@ -50,16 +50,6 @@
     "inStock": false
   },
   {
-    "id": "star-wand-clip",
-    "name": "Star Wand Clip",
-    "price": "$1.00",
-    "category": "clips",
-    "image": "images/star-wand-clip.jpg",
-    "desc": "A clip finished with purple wood beads and a sparkling star charm.",
-    "featured": false,
-    "inStock": true
-  },
-  {
     "id": "crochet-lace-clip",
     "name": "Crochet Lace Clip",
     "price": "$3.00",
