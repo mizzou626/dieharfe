@@ -50,16 +50,6 @@
     "inStock": false
   },
   {
-    "id": "crystal-clover-clip",
-    "name": "Crystal & Clover Clip",
-    "price": "$1.20",
-    "category": "clips",
-    "image": "images/crystal-clover-clip.jpg",
-    "desc": "A clip with a clear crystal flower and a stem made of green faceted beads.",
-    "featured": false,
-    "inStock": false
-  },
-  {
     "id": "star-wand-clip",
     "name": "Star Wand Clip",
     "price": "$1.00",
