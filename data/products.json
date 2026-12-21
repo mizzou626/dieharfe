@@ -100,16 +100,6 @@
     "inStock": true
   },
   {
-    "id": "blue-yellow-daisy-clip",
-    "name": "Blue & Yellow Daisy Clip",
-    "price": "$2.00",
-    "category": "clips",
-    "image": "images/blue-yellow-daisy-clip.jpg",
-    "desc": "A clip topped with a row of blue and yellow enamel daisies.",
-    "featured": false,
-    "inStock": false
-  },
-  {
     "id": "mint-gold-trim-clip",
     "name": "Mint Green Woven Clip",
     "price": "$2.00",
