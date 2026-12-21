@@ -170,16 +170,6 @@
     "inStock": true
   },
   {
-    "id": "ribbon-bow-clip",
-    "name": "Ribbon Bow Clip",
-    "price": "$1.00",
-    "category": "clips",
-    "image": "images/ribbon-bow-clip.jpg",
-    "desc": "A woven clip topped with a hand-tied pink ribbon bow.",
-    "featured": false,
-    "inStock": false
-  },
-  {
     "id": "dot-ricrac-clip",
     "name": "Dragonfly Keychain",
     "price": "$4.00",
