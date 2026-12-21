@@ -37,7 +37,7 @@
     "image": "images/gem-dangle-clip.jpg",
     "desc": "A clip lined with sparkling gems and a purple enamel flower, finished with a beaded dangle.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "blue-daisy-clip",
