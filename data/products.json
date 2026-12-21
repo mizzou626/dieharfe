@@ -157,7 +157,7 @@
     "image": "images/pink-glitter-clip.jpg",
     "desc": "A pair of clips wrapped in sparkly iridescent pink glitter ribbon.",
     "featured": false,
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "cherry-bead-clip",
