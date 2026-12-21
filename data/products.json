@@ -30,16 +30,6 @@
     "inStock": true
   },
   {
-    "id": "tan-disc-flower-clip",
-    "name": "Tan Disc Flower Clip",
-    "price": "$2.00",
-    "category": "clips",
-    "image": "images/tan-disc-flower-clip.jpg",
-    "desc": "A clip wrapped in tan disc beads and finished with an orange enamel flower.",
-    "featured": false,
-    "inStock": true
-  },
-  {
     "id": "gem-dangle-clip",
     "name": "Gem & Flower Dangle Clip",
     "price": "$1.00",
