@@ -150,16 +150,6 @@
     "inStock": false
   },
   {
-    "id": "pink-glitter-clip",
-    "name": "Pink Glitter Clip",
-    "price": "$2.00",
-    "category": "clips",
-    "image": "images/pink-glitter-clip.jpg",
-    "desc": "A pair of clips wrapped in sparkly iridescent pink glitter ribbon.",
-    "featured": false,
-    "inStock": false
-  },
-  {
     "id": "cherry-bead-clip",
     "name": "Cherry Braid Clip",
     "price": "$2.00",
