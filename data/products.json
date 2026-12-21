@@ -1,10 +1,10 @@
 [
   {
     "id": "lego-clip",
-    "name": "LEGO Clip",
-    "price": "$2.00",
+    "name": "Lego Clips",
+    "price": "$4.00",
     "category": "clips",
-    "image": "images/lego-clip.jpg",
+    "image": "images/lego-clip-xr7yww.jpg",
     "desc": "A Die Harfe x LEGO collab clip made from an official blue LEGO brick topped with two round studs.",
     "featured": true,
     "inStock": false
