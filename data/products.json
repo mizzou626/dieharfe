@@ -120,16 +120,6 @@
     "inStock": true
   },
   {
-    "id": "lego-plate-clip",
-    "name": "LEGO Plate Clip",
-    "price": "$4.00",
-    "category": "clips",
-    "image": "images/lego-plate-clip.jpg",
-    "desc": "A pair of Die Harfe x LEGO clips made from green LEGO plates topped with pink flower studs.",
-    "featured": false,
-    "inStock": false
-  },
-  {
     "id": "cherry-bead-clip",
     "name": "Cherry Braid Clip",
     "price": "$2.00",
