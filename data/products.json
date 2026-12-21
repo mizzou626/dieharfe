@@ -140,16 +140,6 @@
     "inStock": false
   },
   {
-    "id": "prism-flower-clip",
-    "name": "Prism Flower Clip",
-    "price": "$0.50",
-    "category": "clips",
-    "image": "images/prism-flower-clip.jpg",
-    "desc": "A clip with orange, yellow, and green faceted beads and a blue enamel flower charm.",
-    "featured": false,
-    "inStock": false
-  },
-  {
     "id": "cherry-bead-clip",
     "name": "Cherry Braid Clip",
     "price": "$2.00",
